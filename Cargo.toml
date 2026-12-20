@@ -55,7 +55,7 @@ regex = "1"
 regex-lite = "0.1"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
-vte = "0.14"
+vte = "0.15"
 tree-sitter = "=0.27.2"
 tree-sitter-luau = "=1.2.0"
 tree-sitter-powershell = "=0.26.6"
