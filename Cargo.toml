@@ -12,7 +12,7 @@ butterfly = { path = "crates/butterfly" }
 crossterm = { version = "0.29", default-features = false, features = ["events", "windows", "bracketed-paste"] }
 unicode-width = "0.2"
 anyhow = "1"
-base64 = "0.22"
+base64 = "0.23"
 bashkit = { version = "=0.24.0", default-features = false, features = ["realfs", "python", "typescript"] }
 sad-chrono = { version = "0.5.2", default-features = false, features = ["clock", "std"] }
 flate2 = "1"
