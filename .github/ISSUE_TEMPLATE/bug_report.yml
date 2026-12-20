@@ -1,0 +1,41 @@
+name: Bug report
+description: Report a reproducible problem in Ye.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For vulnerabilities, follow SECURITY.md instead. Remove credentials, private paths and real project data.
+  - type: input
+    id: version
+    attributes:
+      label: Ye version
+      description: Paste the output of `ye --version`.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system, shell and installation method
+      placeholder: Windows 11, PowerShell 7, managed installation
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include a minimal command and sample input that work in a fresh directory.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include a short sanitized output sample and the exit code if available.
+    validations:
+      required: true

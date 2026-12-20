@@ -1,0 +1,106 @@
+[package]
+name = "ye"
+version = "0.19.4"
+edition = "2024"
+rust-version = "1.100"
+description = "Bounded project navigation and replayable command diagnostics"
+license = "MIT"
+publish = false
+
+[dependencies]
+butterfly = { path = "crates/butterfly" }
+crossterm = { version = "0.29", default-features = false, features = ["events", "windows", "bracketed-paste"] }
+unicode-width = "0.2"
+anyhow = "1"
+base64 = "0.22"
+bashkit = { version = "=0.24.0", default-features = false, features = ["realfs", "python", "typescript"] }
+sad-chrono = { version = "0.5.2", default-features = false, features = ["clock", "std"] }
+flate2 = "1"
+git2 = { version = "0.21", default-features = false, features = ["vendored-libgit2"] }
+globset = "0.4"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp"] }
+netstat-esr = "0.8.1"
+notify = "8.2"
+file-id = "0.2.3"
+shell-words = "1"
+sha2 = "0.11"
+mp4parse = "0.17"
+h264-reader = "0.10"
+nvml-wrapper = "0.13"
+jimage-rs = "0.0.5"
+ristretto_classfile = "0.35"
+tar = { version = "0.4", default-features = false }
+sysinfo = { version = "0.37", default-features = false, features = ["system", "disk"] }
+tokio = { version = "1", features = ["rt", "time"] }
+tsrs_ast = "=7.1.0-rc.4"
+tsrs_compiler = "=7.1.0-rc.4"
+tsrs_contentmapper = "=7.1.0-rc.4"
+tsrs_core = "=7.1.0-rc.4"
+tsrs_diagnostics = "=7.1.0-rc.4"
+tsrs_scanner = "=7.1.0-rc.4"
+tsrs_tsoptions = "=7.1.0-rc.4"
+tsrs_vfs = "=7.1.0-rc.4"
+ureq = "3"
+zip = { version = "9.0.5", default-features = false, features = ["deflate"] }
+clap = { version = "4", features = ["derive"] }
+ctrlc = "3"
+grep-regex = "0.1"
+grep-searcher = "0.1"
+ignore = "0.4"
+memchr = "2"
+process-wrap = { version = "11", features = ["std"] }
+rayon = "1"
+rmcp = { version = "3.14", default-features = false, features = ["server", "macros", "transport-io"] }
+regex = "1"
+regex-lite = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+vte = "0.14"
+tree-sitter = "=0.27.2"
+tree-sitter-luau = "=1.2.0"
+tree-sitter-powershell = "=0.26.6"
+tree-sitter-typescript = "=0.23.2"
+tree-sitter-javascript = "=0.25.0"
+tree-sitter-rust = "=0.24.2"
+tree-sitter-python = "=0.25.0"
+tempfile = "3"
+url = "2.5"
+which = "8"
+jaq-core = "3"
+jaq-std = "3"
+jaq-json = "2"
+csv = "1.4.0"
+toml = "1.2.3"
+toml_edit = "0.25"
+serde-saphyr = { version = "3.1", default-features = false, features = ["deserialize"] }
+roxmltree = "0.21.3"
+lopdf = { version = "0.48", default-features = false }
+
+[patch.crates-io]
+chrono = { path = "crates/bashkit-chrono" }
+
+[build-dependencies]
+typos-dict = "0.14.6"
+
+[target.'cfg(windows)'.dependencies]
+libloading = "0.8.9"
+windows-sys = { version = "0.61", features = ["Win32_NetworkManagement_IpHelper", "Win32_Networking_WinSock", "Win32_System_Threading", "Win32_Graphics_Gdi", "Win32_Globalization", "Win32_UI_WindowsAndMessaging", "Win32_UI_HiDpi", "Win32_System_SystemInformation", "Win32_Security_Cryptography", "Win32_Storage_FileSystem", "Win32_Storage_Xps"] }
+windows-registry = "0.101"
+windows = { version = "0.62", features = ["Foundation", "Media_Editing", "Media_MediaProperties", "Media_Transcoding", "Storage", "Storage_Streams", "Graphics_Imaging", "Win32_System_WinRT", "Win32_System_Threading", "Win32_System_JobObjects", "Win32_Security"] }
+wmi = { version = "0.18", default-features = false }
+
+[target.'cfg(not(windows))'.dependencies]
+ring = "0.17"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rustix = { version = "1", features = ["event", "process", "time", "fs"] }
+
+[dev-dependencies]
+tiktoken-rs = "=0.12.1"
+typos-dict = "0.14.6"
+
+[profile.release]
+strip = true
+
+[profile.dev]
+debug = 0

@@ -1,0 +1,17 @@
+[package]
+name = "chrono"
+version = "0.4.46+ye.1"
+edition = "2024"
+description = "Chrono 0.4 API for Bashkit and Monty backed by sad-chrono"
+license = "MIT"
+publish = false
+
+[features]
+default = ["sad-chrono/default"]
+clock = ["sad-chrono/clock"]
+std = ["sad-chrono/std"]
+serde = ["sad-chrono/serde"]
+wasmbind = ["sad-chrono/wasmbind"]
+
+[dependencies]
+sad-chrono = { version = "0.5.2", default-features = false }

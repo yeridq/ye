@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local project</title>
+<link rel="icon" href="data:,">
+<style>
+body{margin:0;display:grid;min-height:100svh;place-items:center;background:#f3f2ec;color:#182626;font:1rem system-ui}
+main{max-width:88vw}h1{letter-spacing:-.07em;font-size:clamp(2.5rem,9vw,7rem);margin:.12em 0}
+output{font:700 .85rem monospace}output::before{content:"";display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:.6em;background:#da6a34}
+output[data-ready]::before{background:#13825c}code{color:#53645d}
+</style>
+<main><output>Checking server</output><h1>Local project</h1><code>public/index.html</code></main>
+<script>
+const status = document.querySelector("output")
+fetch("/api/health").then(response => response.json()).then(({ok}) => {
+  if (!ok) throw Error()
+  status.textContent = "Connected"
+  status.dataset.ready = ""
+}).catch(() => {status.textContent = "Server unavailable"})
+</script>
+</html>

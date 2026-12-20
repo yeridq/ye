@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="108" viewBox="0 0 48 18" role="img" aria-label="Ye">
+  <defs>
+    <linearGradient id="rose" x2="0" y2="1">
+      <stop stop-color="#ffb9d9"/>
+      <stop offset=".5" stop-color="#ff78b1"/>
+      <stop offset="1" stop-color="#ff3487"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#rose)" fill-rule="evenodd" transform="translate(13 4)" d="M0 0h3v4h3V0h3v8H8v1H7v1H1V9H0V8h6V6H1V5H0ZM12 0h6v1h1v1h1v3h-7v1h7v1h-1v1h-8V7h-1V2h1V1h1Zm1 2v1h4V2Z"/>
+  <path fill="#ff72b0" d="M38 1h1v2h1v1h2v1h-2v1h-1v2h-1V6h-1V5h-2V4h2V3h1ZM5 10h1v1h1v1H6v1H5v-1H4v-1h1Z"/>
+  <path fill="#ffabd3" d="M9 4h1v1H9Zm27 7h1v1h-1Zm7-3h1v1h-1Z"/>
+</svg>

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local app</title>
+<style>
+body{display:grid;place-items:center;min-height:100vh;margin:0;background:#12212b;color:#f5ede0;font-family:system-ui}
+h1{font-size:clamp(2rem,9vw,6rem);letter-spacing:-.065em;margin:0}output{color:#7ad7ac;font:1rem monospace}
+</style>
+<main><h1>Local app</h1><output>Starting</output></main>
+<script>
+window.__TAURI__.core.invoke("platform").then(os => document.querySelector("output").textContent = "Running on " + os)
+</script>
+</html>

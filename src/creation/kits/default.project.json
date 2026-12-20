@@ -1,0 +1,14 @@
+{
+  "name": "Starter",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {"Shared": {"$path": "src/shared"}},
+    "ServerScriptService": {"Server": {"$path": "src/server"}},
+    "Workspace": {
+      "Spawn": {
+        "$className": "SpawnLocation",
+        "$properties": {"Anchored": true, "Size": [24, 1, 24]}
+      }
+    }
+  }
+}
