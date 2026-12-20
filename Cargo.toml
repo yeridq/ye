@@ -35,11 +35,11 @@ tokio = { version = "1", features = ["rt", "time"] }
 tsrs_ast = "=7.1.0-rc.4"
 tsrs_compiler = "=7.1.0-rc.4"
 tsrs_contentmapper = "=7.1.0-rc.4"
-tsrs_core = "=7.1.0-rc.4"
-tsrs_diagnostics = "=7.1.0-rc.4"
+tsrs_core = "=7.1.0-rc.5"
+tsrs_diagnostics = "=7.1.0-rc.5"
 tsrs_scanner = "=7.1.0-rc.4"
 tsrs_tsoptions = "=7.1.0-rc.4"
-tsrs_vfs = "=7.1.0-rc.4"
+tsrs_vfs = "=7.1.0-rc.5"
 ureq = "3"
 zip = { version = "9.0.5", default-features = false, features = ["deflate"] }
 clap = { version = "4", features = ["derive"] }
@@ -56,7 +56,7 @@ regex-lite = "0.1"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 vte = "0.14"
-tree-sitter = "=0.27.2"
+tree-sitter = "=0.27.3"
 tree-sitter-luau = "=1.2.0"
 tree-sitter-powershell = "=0.26.6"
 tree-sitter-typescript = "=0.23.2"
