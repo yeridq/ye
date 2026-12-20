@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest a command or an improvement to an existing workflow.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the current workflow and where it falls short.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What should Ye do?
+      description: Show a sample command and expected output using invented data.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Workarounds or alternatives
+      description: Mention related commands or tools you have tried.

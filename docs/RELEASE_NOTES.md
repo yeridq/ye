@@ -1,0 +1,3 @@
+- The Windows installer omits local build paths. Packaging now checks the finished executable for profile paths.
+- Installer downloads, release notes and update checks use the Ye repository. Previously saved official update settings migrate automatically.
+- Install this version manually if your current copy still checks the previous release location. Run `Ye-Setup.exe` to upgrade. The installer keeps one previous version for rollback.

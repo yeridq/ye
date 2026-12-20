@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ye Settings"
+  short_description: "Adjust Ye switches and find ways to save tokens"
+  default_prompt: "Use $ye-settings to show how I can save more tokens in this project."

@@ -1,0 +1,7 @@
+/target/
+/dist/
+/.serena/
+/bench-results/
+/cache/
+__pycache__/
+*.pyc

@@ -1,0 +1,15 @@
+[package]
+name = "local-app"
+version = "0.1.0"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = "2"
+png = "0.17"
+
+[dependencies]
+tauri = "2"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

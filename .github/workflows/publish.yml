@@ -1,0 +1,136 @@
+name: Publish Windows release
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ye-public-release
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: vars.YE_AUTO_PUBLISH == 'true'
+    runs-on: windows-latest
+    environment: release
+    outputs:
+      unsigned: ${{ steps.mode.outputs.unsigned }}
+    steps:
+      - name: Check destination configuration and verification mode
+        id: mode
+        shell: pwsh
+        env:
+          YE_RELEASE_REPOSITORY: ${{ vars.YE_RELEASE_REPOSITORY || github.repository }}
+          HAS_RELEASE_TOKEN: ${{ secrets.YE_RELEASE_TOKEN != '' }}
+          YE_UNSIGNED_RELEASE: ${{ vars.YE_UNSIGNED_RELEASE }}
+          YE_SIGNING_THUMBPRINT: ${{ vars.YE_SIGNING_THUMBPRINT }}
+          YE_TIMESTAMP_SERVER: ${{ vars.YE_TIMESTAMP_SERVER }}
+        run: |
+          $repo = $env:YE_RELEASE_REPOSITORY
+          if ($repo -notmatch '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$') { throw 'Invalid YE_RELEASE_REPOSITORY.' }
+          if ($repo -cne 'yeridq/ye') {
+            $public = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo" -TimeoutSec 30
+            if ($public.private -ne $false -or $public.full_name -ne $repo -or $public.archived) {
+              throw 'Custom feeds require an active public repository.'
+            }
+          }
+          if ($repo -ne $env:GITHUB_REPOSITORY -and $env:HAS_RELEASE_TOKEN -ne 'true') {
+            throw 'Set YE_RELEASE_TOKEN with contents write access to the distribution repository.'
+          }
+          if ($env:YE_UNSIGNED_RELEASE -ceq 'true') {
+            if ($repo -cne 'yeridq/ye') { throw 'Unsigned builds require yeridq/ye.' }
+            'unsigned=true' >> $env:GITHUB_OUTPUT
+          } elseif ($env:YE_SIGNING_THUMBPRINT -notmatch '^[a-f0-9]{40}$' -or !$env:YE_TIMESTAMP_SERVER) {
+            throw 'Configure the publisher certificate and timestamp server before queuing the signing runner.'
+          } else {
+            'unsigned=false' >> $env:GITHUB_OUTPUT
+          }
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: rustup update stable --no-self-update
+      - shell: pwsh
+        run: |
+          $project = cargo +stable metadata --no-deps --locked --format-version 1 | ConvertFrom-Json
+          if ($LASTEXITCODE -or $env:GITHUB_REF_NAME -cne "v$($project.packages[0].version)") {
+            throw 'Release tag must match the Ye package version.'
+          }
+      - run: cargo +stable test --locked
+      - shell: pwsh
+        run: ./tests/publication.ps1
+
+  package:
+    needs: verify
+    environment: release
+    runs-on: ${{ needs.verify.outputs.unsigned == 'true' && 'windows-latest' || fromJSON('["self-hosted","Windows","X64","ye-signing"]') }}
+    timeout-minutes: 60
+    env:
+      YE_UNSIGNED_RELEASE: ${{ needs.verify.outputs.unsigned }}
+      YE_RELEASE_FEED: https://github.com/${{ vars.YE_RELEASE_REPOSITORY || github.repository }}/releases/latest/download/latest.json
+      YE_SIGNING_THUMBPRINT: ${{ vars.YE_SIGNING_THUMBPRINT }}
+      YE_TIMESTAMP_SERVER: ${{ vars.YE_TIMESTAMP_SERVER }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Prepare hosted Windows tools
+        if: needs.verify.outputs.unsigned == 'true'
+        shell: pwsh
+        run: |
+          rustup update stable --no-self-update
+          if ($LASTEXITCODE) { throw 'Rust setup failed.' }
+          rustup component add --toolchain stable rust-analyzer rust-src rustfmt clippy
+          if ($LASTEXITCODE) { throw 'Rust release components failed to install.' }
+          if (!(Get-Command rg -ErrorAction SilentlyContinue)) { choco install ripgrep -y --no-progress }
+      - name: Build and verify the tagged release
+        id: package
+        env:
+          CARGO_HOME: ${{ runner.temp }}/ye-release-cargo
+        shell: pwsh
+        run: |
+          $unsigned = $env:YE_UNSIGNED_RELEASE -ceq 'true'
+          ./scripts/package.ps1 -Unsigned:$unsigned
+          ./scripts/publish.ps1 -Directory dist -Tag $env:GITHUB_REF_NAME -Unsigned:$unsigned
+          "stem=ye-$($env:GITHUB_REF_NAME.Substring(1))-windows-x64" >> $env:GITHUB_OUTPUT
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: verified-ye
+          path: |
+            dist/${{ steps.package.outputs.stem }}.exe
+            dist/Ye-Setup.exe
+            dist/${{ steps.package.outputs.stem }}.zip
+            dist/${{ steps.package.outputs.stem }}.zip.sha256
+            dist/latest.json
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
+
+  publish:
+    needs: [verify, package]
+    runs-on: windows-latest
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: verified-ye
+          path: dist
+      - name: Verify the release and publish the selected assets
+        shell: pwsh
+        env:
+          YE_UNSIGNED_RELEASE: ${{ needs.verify.outputs.unsigned }}
+          YE_RELEASE_REPOSITORY: ${{ vars.YE_RELEASE_REPOSITORY || github.repository }}
+          GH_TOKEN: ${{ (vars.YE_RELEASE_REPOSITORY == '' || vars.YE_RELEASE_REPOSITORY == github.repository) && github.token || secrets.YE_RELEASE_TOKEN }}
+          YE_SIGNING_THUMBPRINT: ${{ vars.YE_SIGNING_THUMBPRINT }}
+        run: |
+          $unsigned = $env:YE_UNSIGNED_RELEASE -ceq 'true'
+          ./scripts/publish.ps1 -Directory dist -Tag $env:GITHUB_REF_NAME -Unsigned:$unsigned -Publish

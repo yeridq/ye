@@ -1,0 +1,11 @@
+{
+  "productName": "Local app",
+  "version": "0.1.0",
+  "identifier": "dev.local.starter",
+  "build": {"frontendDist": "../ui"},
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{"title": "Local app", "width": 900, "height": 640}]
+  },
+  "bundle": {"active": false, "icon": ["icons/icon.ico", "icons/icon.png"]}
+}
