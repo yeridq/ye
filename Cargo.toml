@@ -20,7 +20,7 @@ git2 = { version = "0.21", default-features = false, features = ["vendored-libgi
 globset = "0.4"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp"] }
 netstat-esr = "0.8.1"
-notify = "8.2"
+notify = "9.0"
 file-id = "0.2.3"
 shell-words = "1"
 sha2 = "0.11"
