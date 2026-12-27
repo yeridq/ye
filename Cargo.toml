@@ -30,7 +30,7 @@ nvml-wrapper = "0.13"
 jimage-rs = "0.0.5"
 ristretto_classfile = "0.35"
 tar = { version = "0.4", default-features = false }
-sysinfo = { version = "0.37", default-features = false, features = ["system", "disk"] }
+sysinfo = { version = "0.40", default-features = false, features = ["system", "disk"] }
 tokio = { version = "1", features = ["rt", "time"] }
 tsrs_ast = "=7.1.0-rc.4"
 tsrs_compiler = "=7.1.0-rc.4"
